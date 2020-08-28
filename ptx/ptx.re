@@ -5,21 +5,15 @@ open! Universe;
 
 let statement = InputSpec.[ (module Hash), (module Hash), (module Field), (module Hash)];
 
+/* we don't need the witness to be a field element */
 module Witness = Field;
 
 let assertBalance = (sender_bal, trans_amt) => {
-    let bal_bits = Field.toBits(sender_bal);
-    let trans_bits = Field.toBits(trans_amt);
-    let i = 0;
-    let bitlen = Array.length(bal_bits) - 1;
-    for (i in bitlen downto 0) {
-        Bool.assertEqual(bal_bits[i], trans_bits[i]);
-    };
-    Bool.assertTrue(bal_bits[i]);
-    if(i >= 0){
-        Bool.all([ bal_bits[i], Bool.negate(trans_bits[i]) ]); 
-    };
-    Bool.assertEqual(1, 1);
+  let sender_bal_bits = Field.toBits(sender_bal);
+  let trans_amt_bits = Field.toBits(trans_amt);
+  Bool.assertTrue(
+    Integer.(>)(Integer.ofBits(sender_bal_bits), Integer.ofBits(trans_amt_bits))
+  );
 };
 
 /* This is the definition of our zk-SNARK. We are saying
