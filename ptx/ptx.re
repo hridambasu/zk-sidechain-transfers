@@ -3,7 +3,7 @@ module Universe = (val Snarky_universe.default());
 open! Universe.Impl;
 open! Universe;
 
-let statement = InputSpec.[ (module Hash), (module Hash), (module Field), (module Hash)];
+let statement = InputSpec.[ (module Field), (module Field), (module Field), (module Hash)];
 
 /* we don't need the witness to be a field element */
 module Witness = Field;
