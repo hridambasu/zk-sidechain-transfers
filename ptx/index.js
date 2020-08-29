@@ -4,11 +4,11 @@ const snarky = new Snarky("./ptx.exe");
 
 const transfer_amount = bn128.Field.ofInt(5);
 const sender_balance = bn128.Field.ofInt(10);
-const sender_addr = Hash.hash("sender");
-const recv_addr = Hash.hash("receiver");
-const hash_tx = Hash.hash([sender_addr, recv_addr, transfer_amount]);
-
-//const statement = [bn128.Hash.hash([preImage])];
+var sen = "Sender";
+var recv = "Receiver";
+const sender_addr = bn128.Field.ofString(sen);
+const recv_addr = bn128.Field.ofString(recv);
+const hash_tx = [bn128.Hash.hash([sender_addr, recv_addr, transfer_amount])];
 
 const statement = [sender_addr, recv_addr, transfer_amount, hash_tx];
 
