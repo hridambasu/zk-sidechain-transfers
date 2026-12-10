@@ -1,0 +1,57 @@
+{
+  "name": "zk-sidechain-transfers",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Zero-knowledge circuits for private transfers and checkpoint-anchored exits on an account-based sidechain, written in o1js.",
+  "type": "module",
+  "main": "build/src/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run build && node --test --test-reporter=spec \"build/test/unit/**/*.test.js\"",
+    "test:prove": "npm run build && node --test --test-reporter=spec --test-timeout=1800000 \"build/test/integration/**/*.test.js\"",
+    "demo": "npm run build && node build/scripts/demo.js",
+    "analyze": "npm run build && node build/scripts/analyze.js"
+  },
+  "keywords": [
+    "zero-knowledge",
+    "zk-snark",
+    "o1js",
+    "mina",
+    "sidechain",
+    "rollup",
+    "merkle-tree",
+    "withdrawal",
+    "kimchi"
+  ],
+  "author": "Hridam Basu",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hridambasu/zk-sidechain-transfers.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hridambasu/zk-sidechain-transfers/issues"
+  },
+  "homepage": "https://github.com/hridambasu/zk-sidechain-transfers#readme",
+  "engines": {
+    "node": ">=22.19.5"
+  },
+  "dependencies": {
+    "o1js": "^3.1.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.19.0",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0"
+  }
+}

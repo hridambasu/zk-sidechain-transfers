@@ -1,1 +1,6 @@
-ptx/node_modules
+node_modules/
+build/
+.scratch/
+coverage/
+*.log
+.DS_Store
